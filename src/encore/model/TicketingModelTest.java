@@ -491,17 +491,20 @@ public class TicketingModelTest {
     }
 
     @Test
-    public void testGoldNoFastTrackWhenOthersWaiting() {
-        // Someone already in line: GOLD must wait in the queue
+    public void testGoldPriorityWhenOthersWaiting() {
+        // Someone already in line: GOLD jumps ahead of ClassicFan to the front of the queue
         model.enqueueFan("ClassicFan", 1);
         model.enqueueFan("GoldFan", 8, "GOLD");
         assertNull(model.getActiveRequest());
         assertEquals(2, model.getQueueSize());
-        assertEquals("ClassicFan", model.stepQueue().getCustomerName());
+        assertEquals("GoldFan", model.stepQueue().getCustomerName());
 
-        // Window busy: GOLD must wait in the queue
+        // Window busy with GoldFan: GoldFan2 waits in line ahead of ClassicFan
         model.enqueueFan("GoldFan2", 1, "GOLD");
-        assertEquals("ClassicFan", model.getActiveRequest().getCustomerName());
+        assertEquals("GoldFan", model.getActiveRequest().getCustomerName());
         assertEquals(2, model.getQueueSize());
+
+        model.confirmPurchase();
+        assertEquals("GoldFan2", model.stepQueue().getCustomerName());
     }
 }
