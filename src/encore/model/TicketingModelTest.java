@@ -149,6 +149,43 @@ public class TicketingModelTest {
     }
 
     @Test
+    public void testGoldMidQueuePriorityInsertion() {
+        model = new TicketingModel(20);
+
+        // Bob (SILVER) joins and steps to the active checkout window
+        model.enqueueFan("Bob", 2, "SILVER");
+        model.stepQueue();
+        assertEquals("Bob", model.getActiveRequest().getCustomerName());
+
+        // Charlie (CLASSIC) and Dana (SILVER) join the waiting queue
+        model.enqueueFan("Charlie", 2, "CLASSIC");
+        model.enqueueFan("Dana", 3, "SILVER");
+
+        // Two GOLD members join while Bob is checking out
+        model.enqueueFan("Elena", 4, "GOLD");
+        model.enqueueFan("Frank", 2, "GOLD");
+
+        // Bob finishes -> Elena (1st GOLD) jumps ahead of Charlie and Dana
+        model.confirmPurchase();
+        model.stepQueue();
+        assertEquals("Elena", model.getActiveRequest().getCustomerName());
+
+        // Elena finishes -> Frank (2nd GOLD) goes next (FIFO among GOLD)
+        model.confirmPurchase();
+        model.stepQueue();
+        assertEquals("Frank", model.getActiveRequest().getCustomerName());
+
+        // Frank finishes -> Charlie goes next, then Dana
+        model.confirmPurchase();
+        model.stepQueue();
+        assertEquals("Charlie", model.getActiveRequest().getCustomerName());
+
+        model.confirmPurchase();
+        model.stepQueue();
+        assertEquals("Dana", model.getActiveRequest().getCustomerName());
+    }
+
+    @Test
     public void testMembershipTiersBadInput() {
         IllegalArgumentException e = null;
 

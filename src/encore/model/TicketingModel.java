@@ -77,7 +77,8 @@ public class TicketingModel {
      * Perks:
      * - CLASSIC: up to 4 tickets
      * - SILVER: up to 6 tickets
-     * - GOLD: up to 8 tickets + instant fast-track to checkout when window is free and queue is empty
+     * - GOLD: up to 8 tickets + instant fast-track when window is free and queue is empty,
+     *         or priority queue insertion ahead of SILVER/CLASSIC fans when a line exists
      */
     public void enqueueFan(String customerName, int quantity, String membershipTier) {
         if (customerName == null || customerName.trim().isEmpty()) {
@@ -103,13 +104,40 @@ public class TicketingModel {
         namesInLine.add(cleanName);
         customerTiers.put(cleanName, normalizedTier);
 
-        // GOLD Perk: Instant VIP Fast-Track directly to checkout if window is open and queue is empty
-        if ("GOLD".equals(normalizedTier) && activeRequest == null && ticketQueue.isEmpty()) {
-            activeRequest = request;
+        if ("GOLD".equals(normalizedTier)) {
+            if (activeRequest == null && ticketQueue.isEmpty()) {
+                activeRequest = request;
+            } else {
+                enqueueGoldWithPriority(request);
+            }
         } else {
             ticketQueue.enqueue(request);
         }
         notifyObservers();
+    }
+
+    private void enqueueGoldWithPriority(FanTicketRequest goldRequest) {
+        List<FanTicketRequest> reordered = new ArrayList<>();
+        boolean inserted = false;
+
+        while (!ticketQueue.isEmpty()) {
+            FanTicketRequest current = ticketQueue.dequeue();
+            String currentTier = customerTiers.getOrDefault(current.getCustomerName(), "CLASSIC");
+
+            if (!inserted && !"GOLD".equals(currentTier)) {
+                reordered.add(goldRequest);
+                inserted = true;
+            }
+            reordered.add(current);
+        }
+
+        if (!inserted) {
+            reordered.add(goldRequest);
+        }
+
+        for (FanTicketRequest req : reordered) {
+            ticketQueue.enqueue(req);
+        }
     }
 
     public String getCustomerTier(String customerName) {
