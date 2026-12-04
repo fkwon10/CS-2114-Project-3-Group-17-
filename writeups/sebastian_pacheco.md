@@ -1,6 +1,8 @@
-# Individual Reflection — Sebastian Pacheco
+# Reflection — Sebastian Pacheco
+
 **Project:** Encore Concert-Ticketing Queue (`CS-2114-Project-3-Group-17-`)
-**What I Worked On:** `ConsoleQueueView`, `TicketingController`, console interaction, input validation, method integration, and communication between the Model and View.
+
+**What I Worked On:** `ConsoleQueueView`, `TicketingController`, console interaction, input validation, and method integration.
 
 ---
 
@@ -14,11 +16,7 @@ From my side of the project, several method signatures and interactions between 
 
 ## 2. What Separation of Concerns Means to Me After This Project
 
-Before this project, I primarily understood separation of concerns as dividing a program into classes based on their general purpose. Now, I understand that it is equally important to establish boundaries around what each class should know and be responsible for.
-
-For example, `ConsoleQueueView` should be responsible for displaying information and collecting input, but it should not determine whether a customer is eligible to purchase tickets. Similarly, `TicketingController` should coordinate user actions without directly managing the queue or ticket inventory. Those responsibilities belong to the Model.
-
-Separation of concerns is not simply about organizing code; it is about reducing dependencies between different parts of an application so that they can be developed, tested, and modified independently.
+Before this project, I viewed separation of concerns as dividing code into classes based on their purpose. Now, I understand that it also means establishing clear boundaries between responsibilities. For example, the View handles user interaction, the Controller coordinates actions, and the Model manages application logic. This reduces dependencies and allows components to be developed, tested, and modified independently.
 
 ## 3. Where Keeping Model and View Apart Paid Off
 
@@ -30,27 +28,19 @@ Additionally, separating these components allowed the group to test queue operat
 
 ## 4. What Adding the D4 Feature Revealed About Our Design
 
-Adding membership tiers demonstrated the benefits of MVC while also revealing areas where our original design could have been more flexible.
+Adding membership tiers demonstrated the benefits of MVC while revealing areas where our design could have been more flexible. Although the feature introduced new ticket limits and priority rules, most changes remained within the Model, while the View and Controller only needed to accommodate additional membership information.
 
-Although membership tiers introduced new ticket limits and queue priority rules, most of the underlying changes could remain within the Model. The View and Controller primarily needed to accommodate the additional membership-related information without implementing the rules themselves.
-
-If I were to redesign the application, I would place more emphasis on defining the interfaces and method contracts between the Model, View, and Controller before implementation. I would also consider how additional customer information, such as membership status, could be incorporated into the existing design without requiring significant changes to method signatures.
-
-Our design successfully separated responsibilities, but we could have better anticipated how those components would communicate as the application expanded.
+If I were to redesign the application, I would focus more on defining interfaces and method contracts before implementation, while accounting for potential future features. Although our design successfully separated responsibilities, we could have better anticipated how components would communicate as the application expanded.
 
 ## 5. Where MVC Felt Like Overhead & How We Handled It
 
-MVC sometimes felt unnecessarily complicated given that our application was a relatively small console-based program. Simple operations, such as displaying an error message or processing a menu selection, required communication between multiple classes when they could technically have been implemented within a single class.
-
-This was particularly noticeable when developing the View and Controller, since I needed to ensure that method signatures aligned across multiple classes and interfaces.
-
-We handled this by keeping individual methods focused on specific responsibilities and avoiding unnecessary logic within the View and Controller. Although MVC required more initial organization and coordination, its benefits became more apparent when integrating our individual contributions and introducing new features.
+MVC sometimes felt unnecessarily complicated for a small console-based application, particularly when simple operations required communication between multiple classes. This was noticeable when aligning method signatures across the View and Controller. We managed this by keeping methods focused on specific responsibilities, which ultimately made integrating our individual contributions and adding new features easier.
 
 ## 6. How My Approach to GenAI Shifted Across All Three Projects
 
 Throughout the semester, my approach to using GenAI became increasingly focused on understanding, refining, and verifying code rather than simply generating implementations.
 
-- **Project 1:** [Insert a specific example from the Project 1 GenAI notes and explain how it influenced your initial approach to using AI.]
+- **Project 1 (Trivia Games):** I relied heavily on GenAI for code generation because I was still developing my understanding of Java and was unsure how to implement certain concepts independently. However, I also used it as a learning resource by reviewing generated code and asking for explanations to better understand how and why it worked.
 
 - **Project 2 (BrewBuilder):** GenAI became more useful as a design and planning resource. We used it to review our class structure, identify inconsistencies between our specification and intended functionality, and establish clearer responsibilities and method contracts. It was particularly helpful when determining how to keep our linked-chain implementation generic while supporting different types of menu items.
 
